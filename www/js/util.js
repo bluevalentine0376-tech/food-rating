@@ -188,10 +188,27 @@ async function getPosition() {
 }
 
 /* ---------- 지도 타일 ---------- */
+/* OpenStreetMap 기본 지도(API 키 불필요). 타일이 계속 안 뜨면 Esri 지도로 자동 전환 */
+const TILE_SOURCES = [
+  { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', opt: { maxZoom: 19, attribution: '&copy; OpenStreetMap 기여자' } },
+  { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', opt: { maxZoom: 19, attribution: 'Tiles &copy; Esri, OpenStreetMap' } }
+];
+let tileSourceIdx = 0;
 function addTiles(map) {
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19, subdomains: 'abcd',
-    attribution: '&copy; OpenStreetMap &copy; CARTO'
-  }).addTo(map);
+  let layer, errors = 0, loaded = 0;
+  const use = i => {
+    if (layer) map.removeLayer(layer);
+    errors = 0; loaded = 0;
+    const s = TILE_SOURCES[i];
+    layer = L.tileLayer(s.url, s.opt).addTo(map);
+    layer.on('tileload', () => loaded++);
+    layer.on('tileerror', () => {
+      errors++;
+      if (errors >= 4 && loaded === 0 && tileSourceIdx < TILE_SOURCES.length - 1) {
+        tileSourceIdx++; use(tileSourceIdx);
+      }
+    });
+  };
+  use(tileSourceIdx);
 }
 const DEFAULT_CENTER = [37.5665, 126.978];

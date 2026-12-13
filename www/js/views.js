@@ -451,7 +451,7 @@ function renderMore(app) {
     <div class="section small muted" style="line-height:1.7">
       기록 ${state.entries.length}개 · 먹고 싶은 음식 ${state.wishes.length}개<br>
       모든 데이터는 이 휴대폰 안에만 저장돼요. 폰을 바꾸거나 앱을 지우기 전에 꼭 백업해 두세요.<br>
-      지도 © OpenStreetMap 기여자, © CARTO
+      지도 © OpenStreetMap 기여자
     </div>`;
   $('#mReco', app).onclick = openRecommend;
   $('#mWish', app).onclick = openWishlist;
