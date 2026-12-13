@@ -1,0 +1,55 @@
+name: APK 빌드
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: 웹 소스 준비
+        run: |
+          npm ci
+          node copy-libs.cjs
+          npx cap sync android
+
+      - name: APK 빌드
+        working-directory: android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk ../nyambyeol.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nyambyeol-apk
+          path: nyambyeol.apk
+
+      - name: 릴리스에 APK 올리기
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: 냠별 1.0.${{ github.run_number }}
+          body: 휴대폰에서 아래 nyambyeol.apk를 눌러 받아 설치하세요.
+          files: nyambyeol.apk
+          make_latest: true

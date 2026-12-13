@@ -1,0 +1,33 @@
+{
+  "name": "nyambyeol",
+  "version": "1.0.0",
+  "description": "먹은 음식 별점 기록 앱",
+  "scripts": {
+    "libs": "node copy-libs.cjs",
+    "sync": "node copy-libs.cjs && npx cap sync android"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bluevalentine0376-tech/food-rating.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/bluevalentine0376-tech/food-rating/issues"
+  },
+  "homepage": "https://github.com/bluevalentine0376-tech/food-rating#readme",
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/geolocation": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "@zxing/browser": "^0.2.1",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  },
+  "private": true
+}

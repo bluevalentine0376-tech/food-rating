@@ -1,0 +1,6 @@
+{
+  "appId": "com.sohyeon.foodrating",
+  "appName": "냠별",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
